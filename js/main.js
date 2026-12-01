@@ -1,0 +1,210 @@
+/* ═══════════════════════════════════════════════════════════
+   EYARA D-SOFT — Landing Page Interactions
+   Vanilla JS · no dependencies · reduced-motion aware
+   ═══════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ── Sticky navbar: add .scrolled after scrolling ──────── */
+  var nav = document.getElementById('siteNav');
+  var backTop = document.getElementById('backTop');
+  var ticking = false;
+
+  function updateScrollState() {
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    if (nav) nav.classList.toggle('scrolled', y > 32);
+    if (backTop) backTop.classList.toggle('is-visible', y > 380);
+    ticking = false;
+  }
+  function onScroll() {
+    if (!ticking) {
+      window.requestAnimationFrame(updateScrollState);
+      ticking = true;
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  updateScrollState();
+
+  /* ── Mobile hamburger menu ─────────────────────────────── */
+  var hamburger = document.getElementById('hamburger');
+  var mobileMenu = document.getElementById('mobileMenu');
+
+  function setMenu(open) {
+    if (!hamburger || !mobileMenu) return;
+    hamburger.classList.toggle('is-open', open);
+    mobileMenu.classList.toggle('is-open', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  if (hamburger && mobileMenu) {
+    hamburger.addEventListener('click', function () {
+      setMenu(!mobileMenu.classList.contains('is-open'));
+    });
+
+    // Close when a link inside is tapped
+    mobileMenu.addEventListener('click', function (event) {
+      if (event.target.closest('a')) setMenu(false);
+    });
+
+    // Close on Escape and return focus to the toggle
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
+        setMenu(false);
+        hamburger.focus();
+      }
+    });
+
+    // Reset the menu if the viewport grows to desktop width
+    var desktopQuery = window.matchMedia('(min-width: 1025px)');
+    var onDesktop = function (event) {
+      if (event.matches) setMenu(false);
+    };
+    if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', onDesktop);
+    else if (desktopQuery.addListener) desktopQuery.addListener(onDesktop);
+  }
+
+  /* ── Back to top ───────────────────────────────────────── */
+  if (backTop) {
+    backTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion.matches ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ── Scroll reveal via IntersectionObserver ────────────── */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (revealEls.length) {
+    if (prefersReducedMotion.matches || !('IntersectionObserver' in window)) {
+      revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+    } else {
+      var revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -48px 0px' });
+      revealEls.forEach(function (el) { revealObserver.observe(el); });
+      // Failsafe: if anything is still hidden after load, reveal it
+      window.addEventListener('load', function () {
+        window.setTimeout(function () {
+          revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+        }, 2500);
+      });
+    }
+  }
+
+  /* ── Active section highlighting in navigation ──────────── */
+  var sectionIds = ['home', 'services', 'projects', 'about', 'collaboration', 'contact'];
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link, .mobile-link'));
+  var linkBySection = {};
+  navLinks.forEach(function (link) {
+    var id = (link.getAttribute('href') || '').replace('#', '');
+    if (id) (linkBySection[id] = linkBySection[id] || []).push(link);
+  });
+
+  function setActiveSection(id) {
+    navLinks.forEach(function (link) {
+      var isActive = (link.getAttribute('href') || '') === '#' + id;
+      link.classList.toggle('is-active', isActive);
+      if (isActive) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    var sectionObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) setActiveSection(entry.target.id);
+      });
+    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+    sectionIds.forEach(function (id) {
+      var section = document.getElementById(id);
+      if (section) sectionObserver.observe(section);
+    });
+  }
+
+  /* ── Placeholder social links (no URLs yet) stay inert ───── */
+  Array.prototype.slice.call(document.querySelectorAll('a[aria-disabled="true"]')).forEach(function (link) {
+    link.addEventListener('click', function (event) { event.preventDefault(); });
+  });
+
+  /* ── Contact form: client-side validation ────────────────
+     NOTE: the form is intentionally NOT wired to a backend.
+     It validates input, then explains the integration state
+     instead of faking a success message. See README.md.
+  ─────────────────────────────────────────────────────────── */
+  var form = document.getElementById('contactForm');
+  var status = document.getElementById('formStatus');
+
+  if (form && status) {
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    function getField(name) { return form.querySelector('[data-field="' + name + '"]'); }
+    function setFieldState(name, valid) {
+      var field = getField(name);
+      if (!field) return;
+      var input = field.querySelector('input, select, textarea');
+      var error = field.querySelector('.field-error');
+      field.classList.toggle('invalid', !valid);
+      if (input) input.setAttribute('aria-invalid', valid ? 'false' : 'true');
+      if (error) error.hidden = valid;
+    }
+    function showStatus(kind, html) {
+      status.hidden = false;
+      status.className = 'form-status form-status--' + kind;
+      status.innerHTML = html;
+    }
+
+    // Live-clear errors as the user fixes them
+    ['name', 'email', 'type', 'message'].forEach(function (name) {
+      var field = getField(name);
+      var input = field && field.querySelector('input, select, textarea');
+      if (input) {
+        input.addEventListener('input', function () {
+          if (field.classList.contains('invalid')) setFieldState(name, true);
+          status.hidden = true;
+        });
+      }
+    });
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      var nameInput = document.getElementById('f-name');
+      var emailInput = document.getElementById('f-email');
+      var messageInput = document.getElementById('f-message');
+
+      var typeInput = document.getElementById('f-type');
+
+      var nameOk = nameInput.value.trim().length >= 2;
+      var emailOk = EMAIL_RE.test(emailInput.value.trim());
+      var typeOk = !!typeInput.value;
+      var messageOk = messageInput.value.trim().length >= 10;
+
+      setFieldState('name', nameOk);
+      setFieldState('email', emailOk);
+      setFieldState('type', typeOk);
+      setFieldState('message', messageOk);
+
+      if (!nameOk || !emailOk || !typeOk || !messageOk) {
+        showStatus('error', '<strong>Please review the highlighted fields.</strong><br>Enter a valid name, email address, project type, and project details of at least 10 characters.');
+        var firstInvalid = form.querySelector('.field.invalid input, .field.invalid select, .field.invalid textarea');
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      // Valid input, but no backend is attached — be honest about it.
+      showStatus(
+        'info',
+        '<strong>Thank you for your details — one important note.</strong><br>' +
+        'This form is not yet connected to a backend or email service, so your message has <em>not</em> been sent. ' +
+        'Official contact channels are being finalized on this page; please use those channels directly in the meantime.'
+      );
+      status.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'nearest' });
+    });
+  }
+})();
