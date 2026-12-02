@@ -362,16 +362,24 @@ body.page-hidden .browser-page img { animation-play-state: paused; }
 
 /* Contact */
 /* ── Contact — "dossier sheet": unified card, tinted office half + paper form half ── */
-.contact-grid { display: grid; grid-template-columns: .94fr 1.06fr; align-items: stretch; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: var(--card); box-shadow: 0 34px 80px rgba(37, 58, 42, .13); }
+.contact-grid { position: relative; display: grid; grid-template-columns: .94fr 1.06fr; align-items: stretch; border: 1px solid var(--line-strong); border-radius: 26px; overflow: hidden; background: var(--card); box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 42px 90px rgba(37, 58, 42, .16); }
+.contact-grid::before { content: ""; position: absolute; inset: 9px; border: 1px solid rgba(23, 60, 48, .15); border-radius: 18px; pointer-events: none; z-index: 3; }
 
-.office-card { position: relative; display: flex; flex-direction: column; padding: clamp(24px, 2.6vw, 36px); color: var(--text); background-color: #F1F0E5; background-image: radial-gradient(rgba(23, 60, 48, .13) 1px, transparent 1.1px); background-size: 17px 17px; border-right: 1px solid var(--line); }
-.office-card__title { margin: 16px 0 13px; font: 700 clamp(2.05rem, 3.3vw, 2.85rem)/1.08 var(--font-display); letter-spacing: -.052em; color: var(--text); }
+.office-card { position: relative; display: flex; flex-direction: column; padding: clamp(22px, 2.4vw, 34px) clamp(24px, 2.8vw, 38px); color: var(--text); background: #FBFAF4; border-right: 1px solid var(--line); }
+.office-brand { display: flex; align-items: center; gap: 13px; padding-bottom: 15px; border-bottom: 1px solid var(--line); margin-bottom: 15px; }
+.office-brand__logo { width: 44px; height: 44px; flex: 0 0 auto; }
+.office-brand__name { color: var(--text); font: 800 .82rem/1.2 var(--font-display); letter-spacing: .22em; text-transform: uppercase; }
+.office-brand__tag { margin-top: 3px; color: var(--muted); font-size: .66rem; font-weight: 600; letter-spacing: .03em; }
+.office-kicker { margin: 0; }
+
+.office-card__title { margin: 14px 0 12px; font: 700 clamp(2.05rem, 3.3vw, 2.85rem)/1.08 var(--font-display); letter-spacing: -.052em; color: var(--text); }
 .office-card__title em { font-style: normal; color: var(--emerald); box-shadow: inset 0 -0.24em 0 var(--gold-soft); }
 .office-card__lead { max-width: 47ch; color: var(--muted); font-size: .96rem; line-height: 1.75; }
 
-.office-list { display: grid; margin: 26px 0 0; border-top: 1px solid var(--line-strong); }
-.office-list li { display: flex; align-items: center; gap: 16px; padding: 14px 2px; border-bottom: 1px solid var(--line); }
-.office-icon { flex: 0 0 auto; display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--card); color: var(--emerald); }
+.office-list { display: grid; margin: 24px 0 0; border-top: 1px solid var(--line-strong); }
+.office-list li { display: flex; align-items: center; gap: 16px; padding: 13px 8px; margin: 0 -8px; border-bottom: 1px solid var(--line); border-radius: 4px; transition: background .25s var(--ease); }
+.office-list li:hover { background: rgba(23, 60, 48, .045); }
+.office-icon { flex: 0 0 auto; display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid var(--line-strong); border-radius: 12px; background: #FFFFFF; color: var(--emerald); box-shadow: 0 1px 2px rgba(37, 58, 42, .06); }
 .office-icon svg { width: 17px; height: 17px; }
 .office-label { color: var(--muted); font-size: .57rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
 .office-value { margin-top: 3px; color: var(--text); font-size: .96rem; font-weight: 800; letter-spacing: -.01em; }
@@ -392,7 +400,7 @@ a.office-value--link:hover { color: var(--emerald); border-bottom-color: var(--g
 .office-social-btn svg { width: 17px; height: 17px; }
 .office-social-btn:hover { background: var(--emerald); border-color: var(--emerald); color: #F5F4EE; transform: translateY(-3px); }
 
-.inquiry-card { padding: clamp(26px, 3vw, 40px); background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+.inquiry-card { padding: clamp(26px, 3vw, 40px) clamp(26px, 3vw, 40px); background: #FFFFFF; border: 0; border-radius: 0; box-shadow: none; }
 .inquiry-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; margin-bottom: 19px; padding-bottom: 17px; border-bottom: 1px solid var(--line); }
 .inquiry-eyebrow { font: 700 .59rem/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
 .inquiry-title { flex: 1 1 100%; margin-top: 7px; color: var(--text); font: 800 clamp(1.3rem, 2vw, 1.58rem)/1.18 var(--font-display); letter-spacing: -.042em; }
