@@ -588,7 +588,7 @@ html.js .reveal.is-visible { opacity: 1; transform: translateY(0); transition: o
 @media (max-width: 1100px) {
   .nav-group--left, .nav-group-inner, .nav-cta { display: none; }
   .hamburger { display: block; }
-  .nav-inner { grid-template-columns: auto 1fr auto; }
+  .nav-inner { grid-template-columns: 1fr auto; }
   .brand { justify-self: start; }
   .nav-group--right { justify-content: flex-end; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; }
@@ -656,4 +656,9 @@ html.js .reveal.is-visible { opacity: 1; transform: translateY(0); transition: o
   .display, .display-sm, .hero-title, .office-card__title { color: #111 !important; }
   .office-card, .inquiry-card, .feature-card, .leader-card, .browser-frame, .collab-lockup, .about-panel { box-shadow: none !important; background: #fff !important; color: #111 !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Mobile header — hamburger hugs the right edge (owner request) */
+@media (max-width: 1100px) {
+  .site-nav .container { padding-right: 8px; }
 }
