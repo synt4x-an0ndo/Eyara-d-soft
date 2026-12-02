@@ -46,8 +46,8 @@ The site is fully static — edit the code directly and push. There is **no CMS 
 | What you want to change | Where (file → search for) |
 |---|---|
 | Hero headline / lead / CTAs | `index.html` → `class="hero-title"`, `.hero-lead`, `.hero-ctas` |
-| Official email / phone | `index.html` → `[ADD OFFICIAL EMAIL]` / `[ADD OFFICIAL PHONE]` (contact + footer) |
-| Social media links | `index.html` → `social-btn` (remove `aria-disabled="true"`, `title="…coming soon"` and add the real URL/`href`) |
+| Official email / phone / address | `index.html` → contact panel `.office-list` and footer `.footer-contact` (email, phone, Capital Market address) |
+| Social media links | `index.html` → `office-social-btn` (contact panel) **and** `.social-btn` (footer) — remove `aria-disabled="true"`, `title="…coming soon"` and add the real URL/`href` in both places |
 | Services (eight) | `index.html` → `<article class="feature-card">` blocks (copy lives here) |
 | Projects | `index.html` → `<article class="project-card">` (name, copy, stack chips, link) |
 | Collaboration section (The Raw Bros) | `index.html` → `#collaboration` — keep TRB framed as Technology & Development Partner |
@@ -81,12 +81,12 @@ Frontend-only by design: it validates input (incl. Project Type), then honestly 
 
 `<head>` carries title, meta description, Open Graph/Twitter tags, manifest, and theme-color.
 Swap the relative `og:image` for an absolute URL once the production domain exists.
-The contact section shows a self-contained, stylised inline-SVG map card for the office (Mirpur 2, Love Road, Dhaka) — no external requests, so it renders anywhere including sandboxed previews. The whole card links to a Google Maps search for the address; swap in a Place embed or Google Business Profile pin once one is registered.
+The contact section shows a self-contained, stylised inline-SVG map card for the office (Capital Market, 1st Floor, Shop No. 03, Mirpur-1, Dhaka-1216) — no external requests, so it renders anywhere including sandboxed previews. The whole card links to a Google Maps search for the address; swap in a Place embed or Google Business Profile pin once one is registered.
 
 ## QC checklist before shipping
 
 All nav/anchor links resolve · mobile hamburger works · CTA buttons scroll correctly ·
 external links (zuberee.com, tazzybd.com, therawbros.tech) open in new tabs ·
 no console errors · no horizontal overflow at 360/390/430/768/1024/1440/1920 ·
-contact placeholders (`[ADD OFFICIAL EMAIL]` / `[ADD OFFICIAL PHONE]`) replaced ·
+official email/phone present and correct in contact panel + footer ·
 `prefers-reduced-motion` respected · logos unmodified.
