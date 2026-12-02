@@ -541,10 +541,9 @@ body.page-hidden .url-swap__a, body.page-hidden .url-swap__b, body.page-hidden .
    ═══════════════════════════════════════════════════════════ */
 .site-footer { background: var(--ink); color: var(--paper-dim); border-top: 1.5px solid var(--ink-deep); }
 .footer-word {
-  font: 850 clamp(2.2rem, 8.4vw, 6.6rem)/.96 var(--font-display);
-  font-variation-settings: 'wdth' 118, 'wght' 880; letter-spacing: -.02em;
-  color: transparent; -webkit-text-stroke: 1px rgba(237, 235, 224, 0.26);
-  letter-spacing: .01em;
+  font: 850 clamp(2.2rem, 9.2vw, 6.6rem)/.96 var(--font-display);
+  font-variation-settings: 'wdth' 118, 'wght' 880; letter-spacing: .01em;
+  color: transparent; -webkit-text-stroke: 1.35px rgba(237, 235, 224, 0.45);
   text-transform: uppercase; white-space: nowrap;
   padding: clamp(30px, 4.5vw, 58px) 0 clamp(18px, 2.6vw, 30px);
   border-bottom: 1px solid var(--paper-line); user-select: none;
