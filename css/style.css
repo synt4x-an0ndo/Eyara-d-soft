@@ -276,14 +276,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .spec-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1.5px solid var(--ink); font: 600 .62rem/1.5 var(--font-mono); letter-spacing: .18em; text-transform: uppercase; }
 .spec-head span:last-child { color: var(--muted); letter-spacing: .12em; }
 .spec-head b { color: var(--ink); background: var(--lime); padding: 2px 6px; }
-.spec-emblem { margin: 18px auto 4px; width: min(210px, 58%); aspect-ratio: 1; display: grid; place-items: center; background: var(--ink); position: relative; }
-.spec-emblem::after { content: "EMBLEM — ED.1"; position: absolute; bottom: 8px; left: 10px; font: 500 .52rem/1 var(--font-mono); letter-spacing: .22em; color: var(--paper-dim); }
-.spec-emblem img { width: 72%; height: auto; object-fit: contain; }
+.spec-qr { margin: 16px auto 6px; width: min(196px, 58%); background: var(--card); border: 1.5px solid var(--ink); padding: clamp(8px, 1.1vw, 13px); display: flex; flex-direction: column; gap: 8px; }
+.spec-qr img { width: 100%; height: auto; }
+.spec-qr__caption { text-align: center; font: 600 .6rem/1.45 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+.spec-qr__caption span { display: block; font-size: .49rem; font-weight: 500; color: var(--muted); letter-spacing: .18em; margin-top: 1px; }
 .spec-name { text-align: center; margin: 14px 0 2px; font: 800 1.35rem/1.1 var(--font-display); font-variation-settings: 'wdth' 120, 'wght' 850; letter-spacing: .06em; }
 .spec-tag { text-align: center; font: 500 .56rem/1.6 var(--font-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
 .spec-rows { border-top: 1px solid var(--line-strong); }
 .spec-rows > div { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 14px; padding: 9px 2px; border-bottom: 1px solid var(--line); align-items: baseline; }
-.spec-rows dt { font: 600 .58rem/1.5 var(--font-mono); letter-spacing: .18em; color: var(--muted); text-transform: uppercase; }
+.spec-rows dt { font: 600 .58rem/1.5 var(--font-mono); letter-spacing: .15em; color: var(--muted); text-transform: uppercase; }
 .spec-rows dd { font-size: .82rem; font-weight: 600; color: var(--ink); }
 .spec-rows dd a { overflow-wrap: anywhere; }
 .spec-rows dd a:hover { text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 2px; text-underline-offset: 3px; }
