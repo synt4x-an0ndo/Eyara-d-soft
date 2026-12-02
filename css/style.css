@@ -265,21 +265,24 @@ body.page-hidden .hero-showcase { animation-play-state: paused; }
 .browser-page--zuberee { --preview-distance: -68%; }
 .browser-page--tazzy { --preview-distance: -79%; }
 .page-shot { display: block; width: 100%; max-width: none; height: auto; }
-.page-shot--home { animation: previewScroll 19s ease-in-out infinite alternate, fadeHome 24s linear infinite; will-change: transform, opacity; }
-.page-shot--shop { position: absolute; top: 0; left: 0; opacity: 0; animation: previewScroll 19s ease-in-out infinite alternate, fadeShop 24s linear infinite; will-change: transform, opacity; }
+.page-shot--home { animation: previewScroll 19s ease-in-out infinite alternate, fadeHome 36s linear infinite; will-change: transform, opacity; }
+.page-shot--shop { position: absolute; top: 0; left: 0; opacity: 0; animation: previewScroll 19s ease-in-out infinite alternate, fadeShop 36s linear infinite; will-change: transform, opacity; }
+.page-shot--guide { position: absolute; top: 0; left: 0; opacity: 0; animation: previewScroll 19s ease-in-out infinite alternate, fadeGuide 36s linear infinite; will-change: transform, opacity; }
 .project-feature--zuberee .browser-viewport { height: 220px; }
 @keyframes previewScroll { from { transform: translateY(0); } to { transform: translateY(var(--preview-distance, -17%)); } }
-@keyframes fadeHome { 0%, 44% { opacity: 1; } 50%, 94% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes fadeShop { 0%, 44% { opacity: 0; } 50%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes fadeHome { 0%, 29% { opacity: 1; } 34%, 94% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes fadeShop { 0%, 31.5% { opacity: 0; } 35.5%, 60% { opacity: 1; } 65%, 100% { opacity: 0; } }
+@keyframes fadeGuide { 0%, 62.5% { opacity: 0; } 67%, 92% { opacity: 1; } 97.5%, 100% { opacity: 0; } }
 
 /* Toolbar address rotates with the screenshots (tazzybd.com ⇄ /shop) */
 .url-swap { display: inline-grid; vertical-align: baseline; }
 .url-swap > span { grid-area: 1 / 1; white-space: nowrap; }
-.url-swap__b { opacity: 0; }
-.url-swap__a { animation: fadeHome 24s linear infinite; }
-.url-swap__b { animation: fadeShop 24s linear infinite; }
-body.motion-paused .url-swap__a, body.motion-paused .url-swap__b,
-body.page-hidden .url-swap__a, body.page-hidden .url-swap__b { animation-play-state: paused; }
+.url-swap__b, .url-swap__c { opacity: 0; }
+.url-swap__a { animation: fadeHome 36s linear infinite; }
+.url-swap__b { animation: fadeShop 36s linear infinite; }
+.url-swap__c { animation: fadeGuide 36s linear infinite; }
+body.motion-paused .url-swap__a, body.motion-paused .url-swap__b, body.motion-paused .url-swap__c,
+body.page-hidden .url-swap__a, body.page-hidden .url-swap__b, body.page-hidden .url-swap__c { animation-play-state: paused; }
 .browser-frame:hover .browser-page img,
 .browser-frame.is-offscreen .browser-page img,
 body.motion-paused .browser-page img,
@@ -538,7 +541,7 @@ body.page-hidden .browser-page img { animation-play-state: paused; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .motion-toggle { display: none; }
   .js .reveal { transform: none; opacity: 1; }
-  .ribbon-track, .browser-page img, .url-swap__a, .url-swap__b { animation: none !important; transform: none !important; }
+  .ribbon-track, .browser-page img, .url-swap__a, .url-swap__b, .url-swap__c { animation: none !important; transform: none !important; }
   .ribbon-track { width: 100%; flex-wrap: wrap; }
   .ribbon-set { flex-wrap: wrap; white-space: normal; }
   .ribbon-set[aria-hidden="true"] { display: none; }
