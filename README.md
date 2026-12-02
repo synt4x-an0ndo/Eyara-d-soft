@@ -1,8 +1,8 @@
 # EYARA D-SOFT — Corporate Website
 
-**Design direction:** dark agency pattern (client-approved reference) — near-black canvas,
-bone-white type, brand gold accent; single display family (all type, no serif).
-Formal B2B copy; authentic project assets; no fabricated stats, testimonials, or contacts.
+**Design direction:** bright editorial studio — warm paper surfaces, deep green typography,
+fresh lime accents, generous spacing, and motion that respects reduced-motion preferences.
+Friendly business-focused copy; authentic project assets; no fabricated stats, testimonials, or contacts.
 
 Premium single-page corporate website for **EYARA D-SOFT** — *Digital Transformation & Software Development*
 ("Transforming Businesses Through Technology").
@@ -13,7 +13,7 @@ Semantic HTML5 + modern CSS3 (custom properties, Grid/Flexbox) + vanilla JS. **Z
 ```
 ├── index.html            # Page markup (all sections)
 ├── css/style.css         # Design system + all styles
-├── js/main.js            # Interactions (menu, sticky nav, reveals, form validation)
+├── js/main.js            # Interactions (menu, sticky nav, reveals, preview motion, form validation)
 ├── assets/
 │   ├── logo.webp         # 512 emblem · logo-192.webp (nav/footer/og) · logo.png master
 │   ├── og-image.jpg      # Social share image (1200×630, forest + official logo)
@@ -23,7 +23,7 @@ Semantic HTML5 + modern CSS3 (custom properties, Grid/Flexbox) + vanilla JS. **Z
 │   ├── team/             # Leadership portraits (founder EYARA D-SOFT · owner The Raw Bros)
 │   └── icons/            # PWA/manifest icons (any + maskable) cut from the logo emblem
 ├── favicon.ico / favicon-16x16.png / favicon-32x32.png · site.webmanifest
-│    (theme/background #0B0B0B — matches the near-black canvas; install icons carry the circular emblem)
+│    (theme/background #F5F4EE — matches the warm paper canvas; install icons carry the circular emblem)
 ```
 
 ## Preview locally
@@ -37,6 +37,7 @@ python3 -m http.server 8080   # → http://localhost:8080
 `#home` (hero) → `#services` → `#projects` ("Selected Projects") → `#about` → `#collaboration` ("Strategic Collaboration — The Raw Bros") → `#why` (Why EYARA D-SOFT) → `#contact` → footer.
 Nav: **Home · Services · Our Work · About Us · Collaboration · Contact** + CTA **Discuss Your Project**.
 Anchor ids double as scroll targets (`scroll-padding-top` accounts for the sticky nav).
+The capabilities ticker moves automatically. Project screenshots scroll vertically inside fixed browser frames, pause when offscreen or hovered, and can be paused site-wide; reduced-motion preferences disable autoplay.
 
 ## How to update the site (the practical way)
 
@@ -52,7 +53,7 @@ The site is fully static — edit the code directly and push. There is **no CMS 
 | Collaboration section (The Raw Bros) | `index.html` → `#collaboration` — keep TRB framed as Technology & Development Partner |
 | Why-choose points | `index.html` → `.why-item` blocks |
 | Footer columns | `index.html` → `.footer-grid` (Explore / Services / Featured Work / Collaboration Partner / Follow) |
-| Brand colors | `css/style.css` → `:root` custom properties (`--forest`, `--emerald`, `--gold`, …) |
+| Brand colors | `css/style.css` → `:root` custom properties (`--bg`, `--emerald`, `--gold`, …) |
 | Fonts | `assets/fonts/` + `@font-face` rules at the top of `css/style.css` |
 | Meta/OG/social tags | `index.html` → `<head>` (title, description, Open Graph) |
 

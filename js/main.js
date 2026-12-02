@@ -97,6 +97,38 @@
     }
   }
 
+  /* ── Scrolling project previews and motion controls ───── */
+  var motionToggle = document.getElementById('motionToggle');
+
+  if ('IntersectionObserver' in window) {
+    var previewObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+      });
+    }, { threshold: 0.05 });
+    Array.prototype.slice.call(document.querySelectorAll('.browser-frame')).forEach(function (frame) {
+      previewObserver.observe(frame);
+    });
+  }
+
+  if (motionToggle) {
+    if (prefersReducedMotion.matches) {
+      motionToggle.hidden = true;
+    } else {
+      motionToggle.addEventListener('click', function () {
+        var paused = document.body.classList.toggle('motion-paused');
+        motionToggle.setAttribute('aria-pressed', String(paused));
+        motionToggle.setAttribute('aria-label', paused ? 'Resume automatic motion' : 'Pause all automatic motion');
+        var label = motionToggle.querySelector('span:last-child');
+        if (label) label.textContent = paused ? 'Resume motion' : 'Pause motion';
+      });
+    }
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    document.body.classList.toggle('page-hidden', document.hidden);
+  });
+
   /* ── Active section highlighting in navigation ──────────── */
   var sectionIds = ['home', 'services', 'projects', 'about', 'collaboration', 'contact'];
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link, .mobile-link'));
