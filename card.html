@@ -159,7 +159,7 @@
 
       <button class="act act--button" id="shareCard" type="button">
         <span class="act-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></span>
-        <span class="act-body"><span class="act-title">Share Our Information</span><span class="act-sub" id="shareSub">Send our details via WhatsApp, SMS &amp; more</span></span>
+        <span class="act-body"><span class="act-title">Share Our Information</span><span class="act-sub" id="shareSub">Sends the smart card image via WhatsApp, SMS &amp; more</span></span>
         <span class="act-arrow" aria-hidden="true">→</span>
       </button>
 
@@ -188,18 +188,37 @@
       var btn = document.getElementById('shareCard');
       var sub = document.getElementById('shareSub');
       if (!btn) return;
-      var url = 'https://synt4x-an0ndo.github.io/Eyara-d-soft/card.html';
-      var data = { title: 'EYARA D-SOFT — Contact Card', text: 'EYARA D-SOFT — Digital Transformation & Software Development', url: url };
-      btn.addEventListener('click', function () {
+      var pageUrl = 'https://synt4x-an0ndo.github.io/Eyara-d-soft/card.html';
+      var cardUrl = 'assets/eyara-d-soft-card.png?v=1202232036';
+      var fileName = 'EYARA-D-SOFT-Smart-Card.png';
+      var shareText = 'EYARA D-SOFT — Digital Transformation & Software Development';
+      var linkData = { title: 'EYARA D-SOFT — Smart Card', text: shareText, url: pageUrl };
+      var shareLink = function () {
         if (navigator.share) {
-          navigator.share(data).catch(function () { /* dismissed */ });
+          navigator.share(linkData).catch(function () { /* dismissed */ });
         } else if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url).then(function () {
+          navigator.clipboard.writeText(pageUrl).then(function () {
             sub.textContent = 'Link copied to clipboard ✓';
-          }).catch(function () { sub.textContent = url; });
+          }).catch(function () { sub.textContent = pageUrl; });
         } else {
-          sub.textContent = url;
+          sub.textContent = pageUrl;
         }
+      };
+      btn.addEventListener('click', function () {
+        fetch(cardUrl).then(function (r) { if (!r.ok) { throw new Error('fetch failed: ' + r.status); } return r.blob(); }).then(function (blob) {
+          var file = new File([blob], fileName, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            sub.textContent = 'Opening share…';
+            navigator.share({ files: [file], title: linkData.title, text: shareText, url: pageUrl })
+              .then(function () { sub.textContent = 'Smart card shared ✓'; })
+              .catch(function (err) {
+                if (err && err.name === 'AbortError') { sub.textContent = 'Share cancelled'; return; }
+                shareLink();
+              });
+          } else {
+            shareLink();
+          }
+        }).catch(function () { shareLink(); });
       });
 
       var saveBtn = document.getElementById('saveCard');
