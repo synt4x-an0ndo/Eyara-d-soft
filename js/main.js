@@ -42,6 +42,7 @@
     if (!hamburger || !mobileMenu) return;
     hamburger.classList.toggle('is-open', open);
     mobileMenu.classList.toggle('is-open', open);
+    document.body.classList.toggle('menu-open', open);
     hamburger.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';
     if (nav) nav.classList.toggle('nav-hidden', !open && (window.scrollY || 0) > 8);
