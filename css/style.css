@@ -282,7 +282,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .spec-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1.5px solid var(--ink); font: 600 .62rem/1.5 var(--font-mono); letter-spacing: .18em; text-transform: uppercase; }
 .spec-head span:last-child { color: var(--muted); letter-spacing: .12em; }
 .spec-head b { color: var(--ink); background: var(--lime); padding: 2px 6px; }
-.spec-qr { margin: 16px auto 6px; width: min(196px, 58%); background: var(--card); border: 1.5px solid var(--ink); padding: clamp(8px, 1.1vw, 13px); display: flex; flex-direction: column; gap: 8px; }
+.spec-qr { margin: 16px auto 6px; width: min(216px, 62%); background: var(--card); border: 1.5px solid var(--ink); padding: clamp(8px, 1.1vw, 13px); display: flex; flex-direction: column; gap: 8px; }
 .spec-qr img { width: 100%; height: auto; }
 .spec-qr__caption { text-align: center; font: 600 .6rem/1.45 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
 .spec-qr__caption span { display: block; font-size: .49rem; font-weight: 500; color: var(--muted); letter-spacing: .18em; margin-top: 1px; }
@@ -543,11 +543,12 @@ body.page-hidden .url-swap__a, body.page-hidden .url-swap__b, body.page-hidden .
 .footer-word {
   font: 850 clamp(2.2rem, 8.4vw, 6.6rem)/.96 var(--font-display);
   font-variation-settings: 'wdth' 118, 'wght' 880; letter-spacing: -.02em;
-  color: var(--paper); text-transform: uppercase; white-space: nowrap;
+  color: transparent; -webkit-text-stroke: 1.25px rgba(237, 235, 224, 0.4);
+  text-transform: uppercase; white-space: nowrap;
   padding: clamp(30px, 4.5vw, 58px) 0 clamp(18px, 2.6vw, 30px);
   border-bottom: 1px solid var(--paper-line); user-select: none;
 }
-.footer-word .dot { color: var(--lime); }
+.footer-word .dot { color: var(--lime); -webkit-text-stroke: 0; }
 .footer-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr 1fr; gap: clamp(20px, 3vw, 44px); padding: clamp(30px, 4vw, 48px) 0; }
 .footer-logo-link { display: inline-flex; margin-bottom: 14px; }
 .brand-logo--footer { width: 54px; height: 54px; }
