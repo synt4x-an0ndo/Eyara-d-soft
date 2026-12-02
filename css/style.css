@@ -438,8 +438,8 @@ body.page-hidden .url-swap__a, body.page-hidden .url-swap__b, body.page-hidden .
 }
 .collab-party { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
 .collab-logo { object-fit: contain; }
-.collab-logo--eyara { width: 92px; height: 92px; }
-.collab-logo--rawbros { width: min(220px, 62%); height: auto; }
+.collab-logo--eyara { width: 72px; height: 72px; }
+.collab-logo--rawbros { height: 72px; width: auto; max-width: 60%; }
 .collab-name { font: 800 1rem/1.3 var(--font-display); font-variation-settings: 'wdth' 115, 'wght' 800; letter-spacing: .04em; text-transform: uppercase; }
 .collab-role { font: 500 .56rem/1.7 var(--font-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); max-width: 34ch; }
 .collab-divider { width: 1px; align-self: stretch; background: var(--line-strong); position: relative; }
