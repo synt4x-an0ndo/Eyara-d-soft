@@ -262,15 +262,21 @@ body.page-hidden .hero-showcase { animation-play-state: paused; }
 .browser-open { justify-self: end; color: var(--gold); font-size: 1rem; }
 .browser-viewport { position: relative; height: clamp(210px, 26vw, 330px); overflow: hidden; background: #f4f3ef; }
 .browser-page { width: 100%; will-change: transform; }
-.browser-page img { display: block; width: 100%; max-width: none; height: auto; animation: previewScroll 11s linear infinite alternate; will-change: transform; }
-.browser-page--zuberee img { width: 100%; margin-left: 0; --preview-distance: -10%; }
-.browser-page--tazzy img { width: 100%; margin-left: 0; --preview-distance: -15%; }
+.browser-page img { display: block; width: 100%; max-width: none; height: auto; animation: previewScroll 19s ease-in-out infinite alternate; will-change: transform; }
+.browser-page--zuberee img { width: 100%; margin-left: 0; --preview-distance: -70%; }
+.browser-page--tazzy img { width: 100%; margin-left: 0; --preview-distance: -80%; }
 .project-feature--zuberee .browser-viewport { height: 220px; }
 @keyframes previewScroll { from { transform: translateY(0); } to { transform: translateY(var(--preview-distance, -17%)); } }
 .browser-frame:hover .browser-page img,
 .browser-frame.is-offscreen .browser-page img,
 body.motion-paused .browser-page img,
 body.page-hidden .browser-page img { animation-play-state: paused; }
+.project-pills { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; margin: 14px 0 18px; padding: 0; }
+.project-pills li {
+  font-size: .58rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase;
+  color: #2c463a; border: 1px solid var(--line-strong); border-radius: var(--radius-pill);
+  padding: 6px 12px; background: rgba(255, 255, 255, .55);
+}
 .browser-status { display: flex; justify-content: space-between; padding: 11px 15px; border-top: 1px solid rgba(255,255,255,.08); color: #aab4ab; font: 700 .59rem/1.3 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .09em; }
 .browser-status span:first-child { color: var(--gold); }
 .project-copy { max-width: 470px; }
