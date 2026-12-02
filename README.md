@@ -80,7 +80,7 @@ Frontend-only by design: it validates input (incl. Project Type), then honestly 
 
 `<head>` carries title, meta description, Open Graph/Twitter tags, manifest, and theme-color.
 Swap the relative `og:image` for an absolute URL once the production domain exists.
-The contact section embeds a Google Maps search embed for the office (Mirpur 2, Love Road, Dhaka) — no API key needed; swap to a Place-embed URL if the exact pin is registered in Google Business Profile.
+The contact section shows a self-contained, stylised inline-SVG map card for the office (Mirpur 2, Love Road, Dhaka) — no external requests, so it renders anywhere including sandboxed previews. The whole card links to a Google Maps search for the address; swap in a Place embed or Google Business Profile pin once one is registered.
 
 ## QC checklist before shipping
 

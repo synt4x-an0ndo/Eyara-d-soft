@@ -656,7 +656,9 @@ em { font-style: normal; }
 
 /* ── Contact: office map embed ────────────────────────────── */
 .contact-value-bn { display: block; font-size: .82em; color: var(--muted); margin-top: 3px; }
-.map-embed { margin-top: 20px; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; background: var(--panel-2); }
-.map-embed iframe { display: block; width: 100%; height: 200px; border: 0; filter: grayscale(.4) brightness(.8) contrast(.95); }
-.map-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; color: var(--gold); text-decoration: none; font-weight: 700; font-size: .92rem; border-top: 1px solid var(--line); transition: background .2s var(--ease), color .2s var(--ease); }
-.map-link:hover { background: var(--gold-soft); color: var(--gold-hover); }
+.map-card { display: block; margin-top: 20px; text-decoration: none; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; background: var(--panel-2); transition: border-color .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease); }
+.map-card:hover { border-color: rgba(217, 174, 50, .55); transform: translateY(-3px); box-shadow: 0 18px 42px rgba(0, 0, 0, .45); }
+.map-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.map-art { display: block; width: 100%; height: auto; }
+.map-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; color: var(--gold); font-weight: 700; font-size: .92rem; border-top: 1px solid var(--line); transition: background .2s var(--ease), color .2s var(--ease); }
+.map-card:hover .map-link { background: var(--gold-soft); color: var(--gold-hover); }
