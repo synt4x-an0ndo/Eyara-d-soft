@@ -543,12 +543,12 @@ body.page-hidden .url-swap__a, body.page-hidden .url-swap__b, body.page-hidden .
 .footer-word {
   font: 850 clamp(2.2rem, 8.4vw, 6.6rem)/.96 var(--font-display);
   font-variation-settings: 'wdth' 118, 'wght' 880; letter-spacing: -.02em;
-  color: transparent; -webkit-text-stroke: 1.25px rgba(237, 235, 224, 0.4);
+  color: transparent; -webkit-text-stroke: 1px rgba(237, 235, 224, 0.26);
+  letter-spacing: .01em;
   text-transform: uppercase; white-space: nowrap;
   padding: clamp(30px, 4.5vw, 58px) 0 clamp(18px, 2.6vw, 30px);
   border-bottom: 1px solid var(--paper-line); user-select: none;
 }
-.footer-word .dot { color: var(--lime); -webkit-text-stroke: 0; }
 .footer-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr 1fr; gap: clamp(20px, 3vw, 44px); padding: clamp(30px, 4vw, 48px) 0; }
 .footer-logo-link { display: inline-flex; margin-bottom: 14px; }
 .brand-logo--footer { width: 54px; height: 54px; }
@@ -661,5 +661,5 @@ html.js .reveal.is-visible { opacity: 1; transform: translateY(0); transition: o
 
 /* Mobile header — hamburger hugs the right edge (owner request) */
 @media (max-width: 1100px) {
-  .site-nav .container { padding-right: 8px; }
+  .site-nav .container { padding-right: 8px; padding-left: 8px; }
 }
