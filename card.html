@@ -145,11 +145,11 @@
         <span class="act-arrow" aria-hidden="true">→</span>
       </a>
 
-      <a class="act" href="assets/eyara-d-soft.vcf">
-        <span class="act-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg></span>
-        <span class="act-body"><span class="act-title">Save Contact</span><span class="act-sub">Opens contact card — tap “Add” to save</span></span>
+      <button class="act act--button" id="saveCard" type="button">
+        <span class="act-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 15-4.5-4.5L9 18"/></svg></span>
+        <span class="act-body"><span class="act-title">Save Smart Card</span><span class="act-sub" id="saveCardSub">Saves the smart card image to your gallery</span></span>
         <span class="act-arrow" aria-hidden="true">→</span>
-      </a>
+      </button>
 
       <a class="act" href="assets/eyara-d-soft-card.pdf" download="EYARA D-SOFT — Contact Card.pdf" type="application/pdf">
         <span class="act-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l6-6M9 9h.01M15 15h.01"/></svg></span>
@@ -201,6 +201,29 @@
           sub.textContent = url;
         }
       });
+
+      var saveBtn = document.getElementById('saveCard');
+      var saveSub = document.getElementById('saveCardSub');
+      if (saveBtn) {
+        var imgUrl = 'assets/eyara-d-soft-card.png';
+        var fileName = 'EYARA D-SOFT — Contact Card.png';
+        saveBtn.addEventListener('click', function () {
+          var fallback = function () {
+            var a = document.createElement('a');
+            a.href = imgUrl; a.download = fileName;
+            document.body.appendChild(a); a.click(); a.remove();
+            if (saveSub) saveSub.textContent = 'Saved — check Gallery / Downloads';
+          };
+          var attemptShare = function (file) {
+            navigator.share({ files: [file], title: 'EYARA D-SOFT — Smart Card' })
+              .catch(function (err) { if (!err || err.name !== 'AbortError') fallback(); });
+          };
+          fetch(imgUrl).then(function (r) { return r.blob(); }).then(function (blob) {
+            var file = new File([blob], fileName, { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) { attemptShare(file); } else { fallback(); }
+          }).catch(function () { fallback(); });
+        });
+      }
     })();
   </script>
 </body>
