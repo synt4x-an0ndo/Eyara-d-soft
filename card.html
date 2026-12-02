@@ -88,6 +88,7 @@
     .act--primary { background: var(--ink); color: var(--paper); border-color: var(--ink-deep); }
     .act--primary:hover, .act--primary:focus-visible { background: var(--ink-2); box-shadow: 4px 4px 0 rgba(21, 42, 33, .35); }
     .act--primary .act-sub { color: var(--paper); opacity: .62; }
+    .act--button { font: inherit; text-align: left; width: 100%; cursor: pointer; }
     .act-icon { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid currentColor; }
     .act-icon svg { width: 19px; height: 19px; }
     .act-body { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
@@ -150,6 +151,18 @@
         <span class="act-arrow" aria-hidden="true">→</span>
       </a>
 
+      <a class="act" href="assets/eyara-d-soft-card.pdf" download="EYARA D-SOFT — Contact Card.pdf" type="application/pdf">
+        <span class="act-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l6-6M9 9h.01M15 15h.01"/></svg></span>
+        <span class="act-body"><span class="act-title">Download PDF Card</span><span class="act-sub">Print-ready A6 card — QR included</span></span>
+        <span class="act-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <button class="act act--button" id="shareCard" type="button">
+        <span class="act-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></span>
+        <span class="act-body"><span class="act-title">Share Card</span><span class="act-sub" id="shareSub">Send the link via WhatsApp, SMS &amp; more</span></span>
+        <span class="act-arrow" aria-hidden="true">→</span>
+      </button>
+
       <a class="act" href="https://synt4x-an0ndo.github.io/Eyara-d-soft/">
         <span class="act-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg></span>
         <span class="act-body"><span class="act-title">Visit Website</span><span class="act-sub">synt4x-an0ndo.github.io/Eyara-d-soft</span></span>
@@ -169,5 +182,26 @@
   </main>
 
   <a class="back" href="https://synt4x-an0ndo.github.io/Eyara-d-soft/">← Back to site</a>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('shareCard');
+      var sub = document.getElementById('shareSub');
+      if (!btn) return;
+      var url = 'https://synt4x-an0ndo.github.io/Eyara-d-soft/card.html';
+      var data = { title: 'EYARA D-SOFT — Contact Card', text: 'EYARA D-SOFT — Digital Transformation & Software Development', url: url };
+      btn.addEventListener('click', function () {
+        if (navigator.share) {
+          navigator.share(data).catch(function () { /* dismissed */ });
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            sub.textContent = 'Link copied to clipboard ✓';
+          }).catch(function () { sub.textContent = url; });
+        } else {
+          sub.textContent = url;
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
