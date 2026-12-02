@@ -544,8 +544,10 @@ body.page-hidden .url-swap__a, body.page-hidden .url-swap__b, body.page-hidden .
   font: 850 clamp(2.2rem, 9.2vw, 6.6rem)/.96 var(--font-display);
   font-variation-settings: 'wdth' 118, 'wght' 880; letter-spacing: .01em;
   color: transparent; -webkit-text-stroke: 1.35px rgba(237, 235, 224, 0.45);
-  text-transform: uppercase; white-space: nowrap;
-  padding: clamp(30px, 4.5vw, 58px) 0 clamp(18px, 2.6vw, 30px);
+  text-transform: uppercase; white-space: nowrap; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 42%, transparent 96%);
+  mask-image: linear-gradient(180deg, #000 42%, transparent 96%);
+  padding: clamp(30px, 4.5vw, 58px) 0 0;
   border-bottom: 1px solid var(--paper-line); user-select: none;
 }
 .footer-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr 1fr; gap: clamp(20px, 3vw, 44px); padding: clamp(30px, 4vw, 48px) 0; }
