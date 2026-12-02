@@ -12,9 +12,16 @@
   var backTop = document.getElementById('backTop');
   var ticking = false;
 
+  var mobileMenuEl = document.getElementById('mobileMenu');
+
   function updateScrollState() {
     var y = window.scrollY || document.documentElement.scrollTop || 0;
-    if (nav) nav.classList.toggle('scrolled', y > 32);
+    if (nav) {
+      nav.classList.toggle('scrolled', y > 32);
+      // Auto-hide while scrolled; reveal again at the very top
+      var menuOpen = mobileMenuEl && mobileMenuEl.classList.contains('is-open');
+      nav.classList.toggle('nav-hidden', y > 8 && !menuOpen);
+    }
     if (backTop) backTop.classList.toggle('is-visible', y > 380);
     ticking = false;
   }
@@ -37,6 +44,7 @@
     mobileMenu.classList.toggle('is-open', open);
     hamburger.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';
+    if (nav) nav.classList.toggle('nav-hidden', !open && (window.scrollY || 0) > 8);
   }
 
   if (hamburger && mobileMenu) {
