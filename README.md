@@ -54,7 +54,7 @@ The site is fully static — edit the code directly and push. There is **no CMS 
 | Why-choose points | `index.html` → `.why-item` blocks |
 | Footer columns | `index.html` → `.footer-grid` (Explore / Services / Featured Work / Collaboration Partner / Follow) |
 | Brand colors | `css/style.css` → `:root` custom properties (`--bg`, `--emerald`, `--gold`, …) |
-| Fonts | `assets/fonts/` — **Fraunces** (display, SIL OFL, self-hosted variable TTF) + **Manrope** (body, self-hosted variable woff2) + `@font-face` at the top of `css/style.css` |
+| Fonts | `assets/fonts/` — **Archivo** (display, SIL OFL, self-hosted variable TTF: wdth + wght axes) + **Manrope** (body, self-hosted variable woff2) + **IBM Plex Mono** (annotations, 400/500/600 woff2) + `@font-face` at the top of `css/style.css` |
 | Meta/OG/social tags | `index.html` → `<head>` (title, description, Open Graph) |
 
 **Deploy:** push to `main` → serve with any static host (all free):

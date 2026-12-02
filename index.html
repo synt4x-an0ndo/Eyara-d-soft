@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EYARA D-SOFT | Digital Studio for Growing Businesses</title>
   <meta name="description" content="EYARA D-SOFT builds thoughtful websites, e-commerce experiences, and custom software to help growing businesses move forward." />
-  <meta name="theme-color" content="#f5f4ee" />
+  <meta name="theme-color" content="#EDEBE0" />
   <!-- Open Graph -->
   <!-- TODO: replace og:image/og:url with absolute URLs once the production domain is live -->
   <meta property="og:type" content="website" />
@@ -22,8 +22,8 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
   <!-- Fonts (self-hosted, variable) -->
+  <link rel="preload" as="font" type="font/ttf" href="assets/fonts/Archivo.var.ttf" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Manrope.var.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/PlusJakartaSans.var.woff2" crossorigin />
   <link rel="stylesheet" href="css/style.css" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -77,63 +77,59 @@
 
   <main id="main">
 
-    <!-- ══════════ HERO ══════════ -->
+    <!-- ══════════ HERO — blueprint sheet ══════════ -->
     <section class="hero" id="home" aria-label="EYARA D-SOFT — digital transformation and software development company">
-      <div class="container hero-layout">
+      <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="hero-meta">
-            <span class="hero-side">Independent<br>Digital Studio<em>— Bangladesh</em></span>
-            <span class="hero-status"><span aria-hidden="true"></span> Thoughtful technology. Real business needs.</span>
+          <div class="hero-topline">
+            <span class="topline-dot" aria-hidden="true"></span>
+            <span>Independent Digital Studio</span>
+            <span aria-hidden="true">/</span>
+            <span>Dhaka, Bangladesh</span>
           </div>
 
           <h1 class="hero-title">
             <span class="sr-only">Building better digital experiences for growing businesses</span>
             <span class="hero-line" aria-hidden="true">Build better.</span>
-            <span class="hero-line" aria-hidden="true">Grow <span class="outline-text">with</span></span>
-            <span class="hero-line hero-line--gold" aria-hidden="true">technology.</span>
+            <span class="hero-line" aria-hidden="true">Grow <span class="hl">with</span></span>
+            <span class="hero-line hero-line--accent" aria-hidden="true">Technology<span class="dot">.</span></span>
           </h1>
 
           <p class="hero-desc">We make websites, software, and digital experiences that help your business move forward — with a real team by your side.</p>
 
           <div class="hero-actions">
-            <a href="#contact" class="btn btn--gold">Let&rsquo;s talk about your project
+            <a href="#contact" class="btn btn--solid">Let&rsquo;s talk about your project
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
             </a>
             <a href="#projects" class="btn btn--ghost">See our work</a>
           </div>
-          <ul class="hero-chips" aria-label="Core capabilities">
-            <li>Web &amp; E-Commerce</li>
-            <li>ERP / CRM / POS</li>
-            <li>Cloud &amp; Automation</li>
-          </ul>
+
+          <ol class="hero-index" aria-label="Core capabilities">
+            <li><b>01</b> Web &amp; E-Commerce <em>Storefronts · PWA</em></li>
+            <li><b>02</b> ERP / CRM / POS <em>Custom software</em></li>
+            <li><b>03</b> Cloud &amp; Automation <em>Infra · Workflows</em></li>
+          </ol>
         </div>
 
-        <div class="hero-visual">
-          <div class="hero-orbit hero-orbit--one" aria-hidden="true"></div>
-          <div class="hero-orbit hero-orbit--two" aria-hidden="true"></div>
-          <div class="hero-showcase brand-card" aria-hidden="true">
-            <span class="brand-card__chip"><span class="brand-card__pulse"></span>eyara@studio:~$ eyara --start<span class="brand-card__caret"></span></span>
-            <img class="brand-card__emblem" src="assets/brand-emblem.webp" width="384" height="384" alt="" />
-            <p class="brand-card__word">EYARA <span>D-SOFT</span></p>
-            <p class="brand-card__tag">Digital Transformation &amp; Software Development</p>
-            <span class="brand-card__rule"></span>
-            <p class="brand-card__line">Transforming businesses through technology.</p>
-            <p class="brand-card__loc">Mirpur-1 · Dhaka · Bangladesh</p>
+        <aside class="hero-spec" aria-label="EYARA D-SOFT — studio data sheet">
+          <span class="spec-corner spec-corner--tl" aria-hidden="true">+</span>
+          <span class="spec-corner spec-corner--tr" aria-hidden="true">+</span>
+          <span class="spec-corner spec-corner--bl" aria-hidden="true">+</span>
+          <span class="spec-corner spec-corner--br" aria-hidden="true">+</span>
+          <div class="spec-head"><span>Title Block</span><span><b>EDS—001</b> · Sheet 01/01</span></div>
+          <div class="spec-emblem">
+            <img src="assets/brand-emblem.webp" width="384" height="384" alt="EYARA D-SOFT emblem" />
           </div>
-          <a class="circle-badge" href="#projects" aria-label="Scroll down to selected work">
-            <svg class="circle-badge__text" viewBox="0 0 100 100" aria-hidden="true">
-              <defs>
-                <path id="circlePath" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0" />
-              </defs>
-              <text>
-                <textPath href="#circlePath" textLength="232" lengthAdjust="spacingAndGlyphs">EYARA D-SOFT — TRANSFORMING BUSINESSES THROUGH TECHNOLOGY —&#160;</textPath>
-              </text>
-            </svg>
-            <span class="circle-badge__center" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>
-            </span>
-          </a>
-        </div>
+          <p class="spec-name">EYARA D-SOFT</p>
+          <p class="spec-tag">Digital Transformation<br>&amp; Software Development</p>
+          <dl class="spec-rows">
+            <div><dt>Scope</dt><dd>Websites · E-Commerce · ERP / CRM / POS · Cloud · Automation</dd></div>
+            <div><dt>Base</dt><dd>Capital Market, Mirpur-1, Dhaka-1216</dd></div>
+            <div><dt>Mail</dt><dd><a href="mailto:eyaradsoft2026@gmail.com">eyaradsoft2026@gmail.com</a></dd></div>
+            <div><dt>Tel</dt><dd><a href="tel:+8801892403855">+880 1892-403855</a></dd></div>
+          </dl>
+          <div class="spec-foot"><span>Dwg — Eyara.Studio</span><span>Scale 1:1</span></div>
+        </aside>
       </div>
       <div class="hero-foot container"><span>Websites · Software · Digital growth</span><span>Scroll to explore <span aria-hidden="true">↓</span></span></div>
     </section>
@@ -656,6 +652,7 @@
   <!-- ══════════ FOOTER ══════════ -->
   <footer class="site-footer">
     <div class="container">
+      <p class="footer-word" aria-hidden="true">Eyara D-Soft<span class="dot">.</span></p>
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="#home" class="footer-logo-link" aria-label="EYARA D-SOFT — back to home">
