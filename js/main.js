@@ -58,7 +58,7 @@
     });
 
     // Reset the menu if the viewport grows to desktop width
-    var desktopQuery = window.matchMedia('(min-width: 1025px)');
+    var desktopQuery = window.matchMedia('(min-width: 1101px)');
     var onDesktop = function (event) {
       if (event.matches) setMenu(false);
     };

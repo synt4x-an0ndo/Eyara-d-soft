@@ -1,13 +1,18 @@
 {
   "name": "EYARA D-SOFT — Digital Transformation & Software Solutions",
   "short_name": "EYARA D-SOFT",
-  "description": "EYARA D-SOFT delivers modern website development, e-commerce solutions, custom software, and digital transformation services for growing businesses.",
+  "description": "EYARA D-SOFT delivers website & e-commerce development, custom software (ERP, CRM, POS), digital marketing, cloud solutions, UI/UX & branding, and technical support for growing businesses.",
   "start_url": "./index.html",
+  "scope": "./",
+  "id": "./",
+  "lang": "en",
   "display": "browser",
-  "background_color": "#031B15",
-  "theme_color": "#003D2B",
+  "background_color": "#0B0B0B",
+  "theme_color": "#0B0B0B",
   "icons": [
-    { "src": "assets/favicon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "assets/logo.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

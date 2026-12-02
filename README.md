@@ -1,5 +1,9 @@
 # EYARA D-SOFT — Corporate Website
 
+**Design direction:** dark agency pattern (client-approved reference) — near-black canvas,
+bone-white type, brand gold accent; single display family (all type, no serif).
+Formal B2B copy; authentic project assets; no fabricated stats, testimonials, or contacts.
+
 Premium single-page corporate website for **EYARA D-SOFT** — *Digital Transformation & Software Development*
 ("Transforming Businesses Through Technology").
 Semantic HTML5 + modern CSS3 (custom properties, Grid/Flexbox) + vanilla JS. **Zero runtime dependencies, zero backend.**
@@ -13,10 +17,13 @@ Semantic HTML5 + modern CSS3 (custom properties, Grid/Flexbox) + vanilla JS. **Z
 ├── assets/
 │   ├── logo.webp         # 512 emblem · logo-192.webp (nav/footer/og) · logo.png master
 │   ├── og-image.jpg      # Social share image (1200×630, forest + official logo)
-│   ├── fonts/            # Self-hosted variable fonts: Inter (400–700) + Plus Jakarta Sans (600–800)
+│   ├── fonts/            # Self-hosted variable fonts: Manrope (body) + Plus Jakarta Sans ExtraBold (display)
 │   ├── partner/          # The Raw Bros logo (collaboration section)
-│   └── projects/         # Zuberee & Tazzy BD visuals (real site assets)
+│   ├── projects/         # Zuberee & Tazzy BD visuals (real site assets)
+│   ├── team/             # Leadership portraits (founder EYARA D-SOFT · owner The Raw Bros)
+│   └── icons/            # PWA/manifest icons (any + maskable) cut from the logo emblem
 ├── favicon.ico / favicon-16x16.png / favicon-32x32.png · site.webmanifest
+│    (theme/background #0B0B0B — matches the near-black canvas; install icons carry the circular emblem)
 ```
 
 ## Preview locally
@@ -40,7 +47,7 @@ The site is fully static — edit the code directly and push. There is **no CMS 
 | Hero headline / lead / CTAs | `index.html` → `class="hero-title"`, `.hero-lead`, `.hero-ctas` |
 | Official email / phone | `index.html` → `[ADD OFFICIAL EMAIL]` / `[ADD OFFICIAL PHONE]` (contact + footer) |
 | Social media links | `index.html` → `social-btn` (remove `aria-disabled="true"`, `title="…coming soon"` and add the real URL/`href`) |
-| Services (six) | `index.html` → `<article class="service-card">` blocks (copy lives here — keep to six) |
+| Services (eight) | `index.html` → `<article class="feature-card">` blocks (copy lives here) |
 | Projects | `index.html` → `<article class="project-card">` (name, copy, stack chips, link) |
 | Collaboration section (The Raw Bros) | `index.html` → `#collaboration` — keep TRB framed as Technology & Development Partner |
 | Why-choose points | `index.html` → `.why-item` blocks |
@@ -73,6 +80,7 @@ Frontend-only by design: it validates input (incl. Project Type), then honestly 
 
 `<head>` carries title, meta description, Open Graph/Twitter tags, manifest, and theme-color.
 Swap the relative `og:image` for an absolute URL once the production domain exists.
+The contact section embeds a Google Maps search embed for the office (Mirpur 2, Love Road, Dhaka) — no API key needed; swap to a Place-embed URL if the exact pin is registered in Google Business Profile.
 
 ## QC checklist before shipping
 
