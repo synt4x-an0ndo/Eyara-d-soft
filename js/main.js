@@ -182,13 +182,6 @@
   var status = document.getElementById('formStatus');
 
   if (form && status) {
-    // Returning from the FormSubmit redirect after a successful send
-    if (window.location.search.indexOf('sent=1') !== -1) {
-      showStatus('info', '<strong>Message sent ✓</strong><br>Thank you — your inquiry reached EYARA D-SOFT. Expect a reply, usually within 24 hours. For anything urgent, call or WhatsApp +880 1892-403855.');
-      if (window.history && window.history.replaceState) {
-        window.history.replaceState(null, '', window.location.pathname + '#contact');
-      }
-    }
     var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
     function getField(name) { return form.querySelector('[data-field="' + name + '"]'); }
@@ -220,6 +213,8 @@
     });
 
     form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var submitBtn = form.querySelector('.form-submit');
       var nameInput = document.getElementById('f-name');
       var emailInput = document.getElementById('f-email');
       var messageInput = document.getElementById('f-message');
@@ -237,14 +232,47 @@
       setFieldState('message', messageOk);
 
       if (!nameOk || !emailOk || !typeOk || !messageOk) {
-        event.preventDefault();
         showStatus('error', '<strong>Please review the highlighted fields.</strong><br>Enter a valid name, email address, project type, and project details of at least 10 characters.');
         var firstInvalid = form.querySelector('.field.invalid input, .field.invalid select, .field.invalid textarea');
         if (firstInvalid) firstInvalid.focus();
         return;
       }
 
-      // Valid input → let the browser POST to FormSubmit (captcha → email → redirect back with ?sent=1#contact)
+      // Valid input → send via Web3Forms (AJAX). Success is shown ONLY on a real, server-confirmed success.
+      var payload = {
+        access_key: (form.querySelector('[name="access_key"]') || {}).value || '',
+        subject: (form.querySelector('[name="subject"]') || {}).value || 'New website inquiry',
+        from_name: (form.querySelector('[name="from_name"]') || {}).value || 'EYARA D-SOFT Website',
+        name: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        company: (document.getElementById('f-company') || {}).value || '',
+        project_type: typeInput.value,
+        message: messageInput.value.trim()
+      };
+      if (submitBtn) submitBtn.disabled = true;
+      showStatus('info', '<strong>Sending…</strong><br>Please wait a moment.');
+      fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
+        .then(function (out) {
+          if (out.ok && out.data && out.data.success) {
+            form.reset();
+            showStatus('info', '<strong>Message sent ✓</strong><br>Thank you — your inquiry reached EYARA D-SOFT. Expect a reply, usually within 24 hours. For anything urgent, call or WhatsApp +880 1892-403855.');
+          } else {
+            var msg = out.data && out.data.message ? out.data.message : 'the relay rejected the submission';
+            showStatus('error', '<strong>Could not send.</strong><br>' + String(msg).replace(/</g, '&lt;') + '<br>Please try again — or reach us directly at +880 1892-403855 or eyaradsoft2026@gmail.com.');
+          }
+        })
+        .catch(function () {
+          showStatus('error', '<strong>Could not send.</strong><br>Network problem — please check your connection and try again, or reach us at +880 1892-403855 / eyaradsoft2026@gmail.com.');
+        })
+        .then(function () {
+          if (submitBtn) submitBtn.disabled = false;
+          status.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'nearest' });
+        });
     });
   }
 })();
