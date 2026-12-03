@@ -182,6 +182,13 @@
   var status = document.getElementById('formStatus');
 
   if (form && status) {
+    // Returning from the FormSubmit redirect after a successful send
+    if (window.location.search.indexOf('sent=1') !== -1) {
+      showStatus('info', '<strong>Message sent ✓</strong><br>Thank you — your inquiry reached EYARA D-SOFT. Expect a reply, usually within 24 hours. For anything urgent, call or WhatsApp +880 1892-403855.');
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', window.location.pathname + '#contact');
+      }
+    }
     var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
     function getField(name) { return form.querySelector('[data-field="' + name + '"]'); }
@@ -213,8 +220,6 @@
     });
 
     form.addEventListener('submit', function (event) {
-      event.preventDefault();
-
       var nameInput = document.getElementById('f-name');
       var emailInput = document.getElementById('f-email');
       var messageInput = document.getElementById('f-message');
@@ -232,20 +237,14 @@
       setFieldState('message', messageOk);
 
       if (!nameOk || !emailOk || !typeOk || !messageOk) {
+        event.preventDefault();
         showStatus('error', '<strong>Please review the highlighted fields.</strong><br>Enter a valid name, email address, project type, and project details of at least 10 characters.');
         var firstInvalid = form.querySelector('.field.invalid input, .field.invalid select, .field.invalid textarea');
         if (firstInvalid) firstInvalid.focus();
         return;
       }
 
-      // Valid input, but no backend is attached — be honest about it.
-      showStatus(
-        'info',
-        '<strong>Thank you for your details — one important note.</strong><br>' +
-        'This form is not yet connected to a backend or email service, so your message has <em>not</em> been sent. ' +
-        'Official contact channels are being finalized on this page; please use those channels directly in the meantime.'
-      );
-      status.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'nearest' });
+      // Valid input → let the browser POST to FormSubmit (captcha → email → redirect back with ?sent=1#contact)
     });
   }
 })();

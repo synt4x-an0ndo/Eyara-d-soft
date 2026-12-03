@@ -75,7 +75,9 @@ the two public project references shown under "Selected Projects".
 
 ## Contact form
 
-Frontend-only by design: it validates input (incl. Project Type), then honestly states nothing was sent — **no fake "message received"**. To make it live, wire `#contactForm` to a form service (Formspree/Web3Forms) or a serverless function (Resend/SES), then replace `.form-note` + `.form-status` messaging.
+Wired to **FormSubmit** (formsubmit.co), a free static-site form relay — no server. `#contactForm` POSTs to `https://formsubmit.co/eyaradsoft2026@gmail.com` with a captcha human check (`_captcha` default), a honeypot (`_honey`), `_template=table`, and `_next` back to `/?sent=1#contact`; `js/main.js` reveals a success notice there and strips the param. The sender address travels as `_replyto`.
+
+**One-time activation:** the first ever submission triggers a confirmation email to that inbox — click the activation link inside it, after which all submissions deliver normally. Until then, no email arrives.
 
 ## SEO
 
