@@ -75,7 +75,7 @@ the two public project references shown under "Selected Projects".
 
 ## Contact form
 
-Wired to **FormSubmit** (formsubmit.co), a free static-site form relay — no server. `#contactForm` POSTs to `https://formsubmit.co/eyaradsoft2026@gmail.com` with a captcha human check (`_captcha` default), a honeypot (`_honey`), `_template=table`, and `_next` back to `/?sent=1#contact`; `js/main.js` reveals a success notice there and strips the param. The sender address travels as `_replyto`.
+Wired to **FormSubmit** (formsubmit.co), a free static-site form relay — no server. `#contactForm` POSTs to `https://formsubmit.co/gmmillat1100@gmail.com` with a captcha human check (`_captcha` default), a honeypot (`_honey`), `_template=table`, and `_next` back to `/?sent=1#contact`; `js/main.js` reveals a success notice there and strips the param. The sender address travels as `_replyto`.
 
 **One-time activation:** the first ever submission triggers a confirmation email to that inbox — click the activation link inside it, after which all submissions deliver normally. Until then, no email arrives.
 
