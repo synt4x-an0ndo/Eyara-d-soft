@@ -563,6 +563,7 @@ body.page-hidden .url-swap__a, body.page-hidden .url-swap__b, body.page-hidden .
 .footer-col a { color: #C4CCBC; border-bottom: 1px solid transparent; transition: color var(--transition), border-color var(--transition); overflow-wrap: anywhere; }
 .footer-col a:hover { color: var(--lime); }
 .footer-contact li { line-height: 1.55; }
+.footer-partner { font-family: var(--font-display); font-weight: 800; font-variation-settings: 'wdth' 112, 'wght' 800; font-size: .98rem; letter-spacing: .04em; text-transform: uppercase; color: var(--paper); }
 .footer-partner span { color: var(--lime); }
 .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; border-top: 1px solid var(--paper-line); padding: 12px 0 14px; font: 500 .58rem/1.7 var(--font-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--paper-dim); }
 
