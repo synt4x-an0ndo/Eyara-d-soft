@@ -201,7 +201,7 @@
     }
 
     // Live-clear errors as the user fixes them
-    ['name', 'email', 'type', 'message'].forEach(function (name) {
+    ['name', 'email', 'whatsapp', 'type', 'message'].forEach(function (name) {
       var field = getField(name);
       var input = field && field.querySelector('input, select, textarea');
       if (input) {
@@ -219,35 +219,45 @@
       var emailInput = document.getElementById('f-email');
       var messageInput = document.getElementById('f-message');
 
+      var whatsappInput = document.getElementById('f-whatsapp');
       var typeInput = document.getElementById('f-type');
 
+      var waDigits = (whatsappInput.value.match(/\d/g) || []).length;
       var nameOk = nameInput.value.trim().length >= 2;
       var emailOk = EMAIL_RE.test(emailInput.value.trim());
+      var waOk = waDigits >= 10 && waDigits <= 15;
       var typeOk = !!typeInput.value;
       var messageOk = messageInput.value.trim().length >= 10;
 
       setFieldState('name', nameOk);
       setFieldState('email', emailOk);
+      setFieldState('whatsapp', waOk);
       setFieldState('type', typeOk);
       setFieldState('message', messageOk);
 
-      if (!nameOk || !emailOk || !typeOk || !messageOk) {
-        showStatus('error', '<strong>Please review the highlighted fields.</strong><br>Enter a valid name, email address, project type, and project details of at least 10 characters.');
+      if (!nameOk || !emailOk || !waOk || !typeOk || !messageOk) {
+        showStatus('error', '<strong>Please review the highlighted fields.</strong><br>Enter a valid name, email address, WhatsApp number, project type, and project details of at least 10 characters.');
         var firstInvalid = form.querySelector('.field.invalid input, .field.invalid select, .field.invalid textarea');
         if (firstInvalid) firstInvalid.focus();
         return;
       }
 
       // Valid input → send via Web3Forms (AJAX). Success is shown ONLY on a real, server-confirmed success.
+      var companyInput = document.getElementById('f-company');
+      var projectTypeText = typeInput.tagName === 'SELECT' && typeInput.selectedIndex > -1
+        ? typeInput.options[typeInput.selectedIndex].text
+        : typeInput.value;
       var payload = {
         access_key: (form.querySelector('[name="access_key"]') || {}).value || '',
         subject: (form.querySelector('[name="subject"]') || {}).value || 'New website inquiry',
         from_name: (form.querySelector('[name="from_name"]') || {}).value || 'EYARA D-SOFT Website',
-        name: nameInput.value.trim(),
-        email: emailInput.value.trim(),
-        company: (document.getElementById('f-company') || {}).value || '',
-        project_type: typeInput.value,
-        message: messageInput.value.trim()
+        replyto: emailInput.value.trim(),
+        'Name': nameInput.value.trim(),
+        'Email': emailInput.value.trim(),
+        'WhatsApp': whatsappInput.value.trim(),
+        'Company': companyInput ? companyInput.value.trim() : '',
+        'Project Type': projectTypeText,
+        'Message': messageInput.value.trim()
       };
       if (submitBtn) submitBtn.disabled = true;
       showStatus('info', '<strong>Sending…</strong><br>Please wait a moment.');
